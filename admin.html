@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login - NR SOFTECH</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* Ambient background circles */
+    .circle {
+      position: absolute;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(0, 255, 171, 0.4), rgba(0, 153, 255, 0.4));
+      filter: blur(80px);
+      z-index: -1;
+    }
+
+    .circle-1 {
+      width: 400px;
+      height: 400px;
+      top: -100px;
+      left: -100px;
+      animation: float 8s infinite alternate ease-in-out;
+    }
+
+    .circle-2 {
+      width: 300px;
+      height: 300px;
+      bottom: -50px;
+      right: -50px;
+      background: linear-gradient(135deg, rgba(255, 0, 150, 0.3), rgba(0, 204, 255, 0.3));
+      animation: float 10s infinite alternate-reverse ease-in-out;
+    }
+
+    @keyframes float {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, 50px) scale(1.1); }
+    }
+
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 50px 40px;
+      width: 420px;
+      box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      color: #fff;
+      animation: fadeIn 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .glass-panel h2 {
+      margin-bottom: 10px;
+      font-weight: 800;
+      font-size: 32px;
+      letter-spacing: 0.5px;
+      background: linear-gradient(to right, #ffffff, #a8c0ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .glass-panel p {
+      font-size: 14px;
+      margin-bottom: 35px;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .input-group {
+      margin-bottom: 25px;
+      text-align: left;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.8);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .input-group input:focus {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: #00f2fe;
+      box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+    }
+
+    .input-group input::placeholder {
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    button.login-btn {
+      width: 100%;
+      padding: 16px;
+      margin-top: 15px;
+      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(0, 242, 254, 0.3);
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    button.login-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 25px rgba(0, 242, 254, 0.4);
+    }
+
+    button.login-btn:active {
+      transform: translateY(1px);
+    }
+
+    .error-msg {
+      color: #ff6b6b;
+      font-size: 14px;
+      margin-top: 20px;
+      font-weight: 600;
+      display: none;
+      background: rgba(255, 107, 107, 0.1);
+      padding: 10px;
+      border-radius: 8px;
+    }
+    
+    .demo-hint {
+      margin-top: 25px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="circle circle-1"></div>
+  <div class="circle circle-2"></div>
+
+  <div class="glass-panel" id="panel">
+    <div style="display: flex; flex-direction: column; align-items: center; margin-bottom: 20px;">
+      <img src="logo.jpg" alt="NR SOFTECH (I) PVT. LTD." style="width: 100px; height: auto; border-radius: 8px; margin-bottom: 10px; background: white; padding: 5px;">
+      <h3 style="font-weight: 800; font-size: 18px; color: #fff; margin-bottom: 5px; letter-spacing: 0.5px;">NR SOFTECH (I) PVT. LTD.</h3>
+    </div>
+    <h2>Admin Portal</h2>
+    <p>Secure login for salary payslip generation</p>
+    
+    <form id="loginForm">
+      <div class="input-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Enter your username" required autocomplete="off">
+      </div>
+      
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter your password" required>
+      </div>
+      
+      <button type="submit" class="login-btn">Authenticate</button>
+      <div class="error-msg" id="errorMsg">Invalid credentials. Please try again.</div>
+    </form>
+    
+    <div class="demo-hint">Demo Credentials: admin / admin123</div>
+  </div>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const user = document.getElementById('username').value;
+      const pass = document.getElementById('password').value;
+      const errorMsg = document.getElementById('errorMsg');
+      const btn = document.querySelector('.login-btn');
+
+      // Visual feedback on button click
+      btn.textContent = 'Verifying...';
+      btn.style.opacity = '0.8';
+
+      setTimeout(() => {
+        if (user === 'admin' && pass === 'admin123') {
+          errorMsg.style.display = 'none';
+          btn.textContent = 'Success!';
+          btn.style.background = 'linear-gradient(135deg, #11998e 0%, #38ef7d 100%)';
+          btn.style.boxShadow = '0 10px 20px rgba(56, 239, 125, 0.3)';
+          
+          // Redirect to the payslip index page after a short delay
+          setTimeout(() => {
+            window.location.href = 'index.html';
+          }, 600);
+        } else {
+          btn.textContent = 'Authenticate';
+          btn.style.opacity = '1';
+          errorMsg.style.display = 'block';
+          
+          // Add a small shake animation to the panel
+          const panel = document.getElementById('panel');
+          panel.style.transition = 'transform 0.1s';
+          panel.style.transform = 'translateX(-10px)';
+          setTimeout(() => panel.style.transform = 'translateX(10px)', 50);
+          setTimeout(() => panel.style.transform = 'translateX(-10px)', 100);
+          setTimeout(() => panel.style.transform = 'translateX(10px)', 150);
+          setTimeout(() => {
+            panel.style.transform = 'translateX(0)';
+            panel.style.transition = ''; // reset transition
+          }, 200);
+        }
+      }, 500); // simulated network delay
+    });
+  </script>
+</body>
+</html>

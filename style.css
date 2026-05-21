@@ -1,0 +1,71 @@
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+}
+
+.payslip {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    max-width: 900px;
+    margin: auto;
+}
+
+.logo {
+    max-width: 150px;
+    height: auto;
+    display: block;
+}
+
+.employee-details .row-field {
+    gap: 20px;
+}
+
+.form-label {
+    font-weight: 500;
+}
+
+.custom-table th, .custom-table td {
+    vertical-align: middle;
+}
+
+.custom-table .form-control {
+    width: 100%;
+    max-width: 150px;
+    background-color: transparent;
+    border: 1px solid #ced4da;
+}
+
+.custom-table .form-control[readonly] {
+    background-color: #e9ecef;
+    border-color: #ced4da;
+    cursor: not-allowed;
+}
+
+.deposit-info {
+    font-family: monospace;
+    font-size: 14px;
+}
+
+.formula-line, .formula-values {
+    font-family: monospace;
+    font-size: 14px;
+}
+
+hr {
+    border-top: 1px solid #dee2e6;
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"] {
+    -moz-appearance: textfield;
+}
